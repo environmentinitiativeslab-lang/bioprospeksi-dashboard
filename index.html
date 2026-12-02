@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard Bioprospeksi</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
@@ -21,14 +23,72 @@
         .table-section tr:hover { background-color: #f8fcfc; }
         .vega-embed.has-actions { display: block !important; }
 
-        @media (max-width: 1200px) {
-            /* No specific changes needed here as items are already stacked vertically */
+        /* Responsive containment: keep charts, legends, maps and tables inside their cards */
+        .chart-section, .map-section, .table-section { box-sizing: border-box; min-width: 0; max-width: 1242px; overflow-x: auto; }
+        .chart-section > div, .map-section > div { min-width: 0; max-width: 100%; }
+        .vega-embed { width: 100%; max-width: 100%; box-sizing: border-box; }
+        .vega-embed > canvas, .vega-embed > svg { max-width: 100%; }
+        .table-section select { max-width: 100%; }
+        .logo-container img { max-width: 100% !important; height: auto !important; max-height: 80px; object-fit: contain; }
+        .logo-container > div { box-sizing: border-box; max-width: 100%; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1.7em; padding: 22px 14px; }
+            h2 { font-size: 1.4em; }
+            .chart-section, .map-section, .table-section { width: calc(100% - 20px); margin: 12px auto; padding: 12px; }
+            .chart-section h3, .map-section h3, .table-section h2 { font-size: 1.15em; }
+            .logo-container img { height: 56px; margin: 6px 8px; }
         }
     </style>
     <!-- Altair and Vega embed scripts are needed for the charts -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <script type="text/javascript">
+    /* Make every vega-embed chart fit its card; on narrow screens move the legend below the chart. */
+    (function () {
+        var orig = window.vegaEmbed;
+        if (!orig) return;
+        var mq = window.matchMedia('(max-width: 640px)');
+        var registry = [];
+        function adapt(spec) {
+            var s = JSON.parse(JSON.stringify(spec));
+            s.width = 'container';
+            s.autosize = { type: 'fit-x', contains: 'padding' };
+            if (mq.matches) {
+                var c = s.encoding && s.encoding.color;
+                if (c && c.legend) {
+                    c.legend.orient = 'bottom';
+                    c.legend.labelLimit = 120;
+                    c.legend.titleLimit = 200;
+                    if (c.type === 'nominal') { c.legend.columns = 2; c.legend.symbolLimit = 0; }
+                    else { c.legend.direction = 'horizontal'; c.legend.gradientLength = 200; }
+                }
+                var x = s.encoding && s.encoding.x;
+                if (x) { x.axis = x.axis || {}; x.axis.labelLimit = 90; x.axis.labelOverlap = 'greedy'; }
+                s.config = s.config || {};
+                s.config.title = { fontSize: 10, anchor: 'start', limit: 306 };
+            }
+            return s;
+        }
+        function embed(item) {
+            return orig(item.el, adapt(item.spec), item.opt).then(function (r) { item.result = r; return r; });
+        }
+        window.vegaEmbed = function (el, spec, opt) {
+            var item = { el: el, spec: spec, opt: opt };
+            registry.push(item);
+            return embed(item);
+        };
+        for (var k in orig) { if (Object.prototype.hasOwnProperty.call(orig, k)) window.vegaEmbed[k] = orig[k]; }
+        var onChange = function () {
+            registry.forEach(function (item) {
+                if (item.result && item.result.finalize) item.result.finalize();
+                embed(item).catch(console.error);
+            });
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+    })();
+    </script>
 </head>
 <body>
     <h1>Dashboard Bioprospeksi</h1>
