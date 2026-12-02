@@ -38,6 +38,7 @@
             .chart-section, .map-section, .table-section { width: calc(100% - 20px); margin: 12px auto; padding: 12px; }
             .chart-section h3, .map-section h3, .table-section h2 { font-size: 1.15em; }
             .logo-container img { height: 56px; margin: 6px 8px; }
+            .map-section div[style*="padding-bottom:60%"] { padding-bottom: 0 !important; height: 70vh !important; min-height: 420px; max-height: 640px; }
         }
     </style>
     <!-- Altair and Vega embed scripts are needed for the charts -->
@@ -162,6 +163,46 @@
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css&quot;/&gt;
     &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js&quot;&gt;&lt;/script&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css&quot;/&gt;
+
+&lt;style&gt;
+.bio-legend-toggle { display: none; }
+@media (max-width: 640px) {
+  .bio-legend { width: auto !important; height: auto !important; max-width: 62%; max-height: calc(100% - 20px); overflow: auto; box-sizing: border-box; font-size: 11px !important; line-height: 1.3; padding: 3px 6px 4px 3px; bottom: 6px !important; left: 6px !important; border-width: 1px !important; }
+  .bio-legend-toggle { display: inline-block; font: inherit; font-size: 11px; line-height: 1.2; padding: 2px 6px; margin: 0; border: 1px solid #999; border-radius: 4px; background: #f3f3f3; color: #222; cursor: pointer; }
+  .bio-legend-body { display: block; margin-top: 3px; }
+  .bio-legend.collapsed .bio-legend-body { display: none; }
+  .bio-legend.collapsed { padding: 3px; }
+  .leaflet-control-mouseposition { display: none !important; }
+  .leaflet-control-minimap { max-width: 120px; }
+}
+&lt;/style&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', function () {
+  var legend = null;
+  var divs = document.querySelectorAll('body &gt; div');
+  for (var i = 0; i &lt; divs.length; i++) {
+    if (divs[i].textContent.indexOf('Keterangan Peta') !== -1 &amp;&amp; divs[i].style.position === 'fixed') { legend = divs[i]; break; }
+  }
+  if (!legend) return;
+  var body = document.createElement('span');
+  body.className = 'bio-legend-body';
+  while (legend.firstChild) { body.appendChild(legend.firstChild); }
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'bio-legend-toggle';
+  btn.setAttribute('aria-label', 'Keterangan Peta');
+  function sync() {
+    var c = legend.classList.contains('collapsed');
+    btn.textContent = c ? '\u24D8 Keterangan' : '\u2715 Tutup';
+    btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); legend.classList.toggle('collapsed'); sync(); });
+  legend.classList.add('bio-legend', 'collapsed');
+  legend.appendChild(btn);
+  legend.appendChild(body);
+  sync();
+});
+&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
     
@@ -1591,8 +1632,8 @@
                 tile_layer_e82dd5707d373ab3296b2547aba06fd3,
                 {
   &quot;position&quot;: &quot;bottomright&quot;,
-  &quot;width&quot;: 200,
-  &quot;height&quot;: 100,
+  &quot;width&quot;: (window.innerWidth &lt;= 640 ? 100 : 200),
+  &quot;height&quot;: (window.innerWidth &lt;= 640 ? 80 : 100),
   &quot;collapsedWidth&quot;: 25,
   &quot;collapsedHeight&quot;: 25,
   &quot;zoomLevelOffset&quot;: -5,
@@ -1600,7 +1641,7 @@
   &quot;zoomAnimation&quot;: false,
   &quot;toggleDisplay&quot;: true,
   &quot;autoToggleDisplay&quot;: false,
-  &quot;minimized&quot;: false,
+  &quot;minimized&quot;: (window.innerWidth &lt;= 640),
 }
             );
             map_bdbe5e2daca9a22cc89d5854247f8835.addControl(mini_map_3d9e618305e61c0640b99aa9d46e9327);
@@ -1670,6 +1711,46 @@
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css&quot;/&gt;
     &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js&quot;&gt;&lt;/script&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css&quot;/&gt;
+
+&lt;style&gt;
+.bio-legend-toggle { display: none; }
+@media (max-width: 640px) {
+  .bio-legend { width: auto !important; height: auto !important; max-width: 62%; max-height: calc(100% - 20px); overflow: auto; box-sizing: border-box; font-size: 11px !important; line-height: 1.3; padding: 3px 6px 4px 3px; bottom: 6px !important; left: 6px !important; border-width: 1px !important; }
+  .bio-legend-toggle { display: inline-block; font: inherit; font-size: 11px; line-height: 1.2; padding: 2px 6px; margin: 0; border: 1px solid #999; border-radius: 4px; background: #f3f3f3; color: #222; cursor: pointer; }
+  .bio-legend-body { display: block; margin-top: 3px; }
+  .bio-legend.collapsed .bio-legend-body { display: none; }
+  .bio-legend.collapsed { padding: 3px; }
+  .leaflet-control-mouseposition { display: none !important; }
+  .leaflet-control-minimap { max-width: 120px; }
+}
+&lt;/style&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', function () {
+  var legend = null;
+  var divs = document.querySelectorAll('body &gt; div');
+  for (var i = 0; i &lt; divs.length; i++) {
+    if (divs[i].textContent.indexOf('Keterangan Peta') !== -1 &amp;&amp; divs[i].style.position === 'fixed') { legend = divs[i]; break; }
+  }
+  if (!legend) return;
+  var body = document.createElement('span');
+  body.className = 'bio-legend-body';
+  while (legend.firstChild) { body.appendChild(legend.firstChild); }
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'bio-legend-toggle';
+  btn.setAttribute('aria-label', 'Keterangan Peta');
+  function sync() {
+    var c = legend.classList.contains('collapsed');
+    btn.textContent = c ? '\u24D8 Keterangan' : '\u2715 Tutup';
+    btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); legend.classList.toggle('collapsed'); sync(); });
+  legend.classList.add('bio-legend', 'collapsed');
+  legend.appendChild(btn);
+  legend.appendChild(body);
+  sync();
+});
+&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
     
@@ -3111,8 +3192,8 @@
                 tile_layer_8ac72c531bcdd33fb55edde2b9e3e788,
                 {
   &quot;position&quot;: &quot;bottomright&quot;,
-  &quot;width&quot;: 200,
-  &quot;height&quot;: 100,
+  &quot;width&quot;: (window.innerWidth &lt;= 640 ? 100 : 200),
+  &quot;height&quot;: (window.innerWidth &lt;= 640 ? 80 : 100),
   &quot;collapsedWidth&quot;: 25,
   &quot;collapsedHeight&quot;: 25,
   &quot;zoomLevelOffset&quot;: -5,
@@ -3120,7 +3201,7 @@
   &quot;zoomAnimation&quot;: false,
   &quot;toggleDisplay&quot;: true,
   &quot;autoToggleDisplay&quot;: false,
-  &quot;minimized&quot;: false,
+  &quot;minimized&quot;: (window.innerWidth &lt;= 640),
 }
             );
             map_589ebaa67105c5688eb489dadb5f18a4.addControl(mini_map_7e4136313d015cdbcc00f73bc0cdf4e5);
@@ -3190,6 +3271,46 @@
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css&quot;/&gt;
     &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js&quot;&gt;&lt;/script&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css&quot;/&gt;
+
+&lt;style&gt;
+.bio-legend-toggle { display: none; }
+@media (max-width: 640px) {
+  .bio-legend { width: auto !important; height: auto !important; max-width: 62%; max-height: calc(100% - 20px); overflow: auto; box-sizing: border-box; font-size: 11px !important; line-height: 1.3; padding: 3px 6px 4px 3px; bottom: 6px !important; left: 6px !important; border-width: 1px !important; }
+  .bio-legend-toggle { display: inline-block; font: inherit; font-size: 11px; line-height: 1.2; padding: 2px 6px; margin: 0; border: 1px solid #999; border-radius: 4px; background: #f3f3f3; color: #222; cursor: pointer; }
+  .bio-legend-body { display: block; margin-top: 3px; }
+  .bio-legend.collapsed .bio-legend-body { display: none; }
+  .bio-legend.collapsed { padding: 3px; }
+  .leaflet-control-mouseposition { display: none !important; }
+  .leaflet-control-minimap { max-width: 120px; }
+}
+&lt;/style&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', function () {
+  var legend = null;
+  var divs = document.querySelectorAll('body &gt; div');
+  for (var i = 0; i &lt; divs.length; i++) {
+    if (divs[i].textContent.indexOf('Keterangan Peta') !== -1 &amp;&amp; divs[i].style.position === 'fixed') { legend = divs[i]; break; }
+  }
+  if (!legend) return;
+  var body = document.createElement('span');
+  body.className = 'bio-legend-body';
+  while (legend.firstChild) { body.appendChild(legend.firstChild); }
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'bio-legend-toggle';
+  btn.setAttribute('aria-label', 'Keterangan Peta');
+  function sync() {
+    var c = legend.classList.contains('collapsed');
+    btn.textContent = c ? '\u24D8 Keterangan' : '\u2715 Tutup';
+    btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); legend.classList.toggle('collapsed'); sync(); });
+  legend.classList.add('bio-legend', 'collapsed');
+  legend.appendChild(btn);
+  legend.appendChild(body);
+  sync();
+});
+&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
     
@@ -6172,8 +6293,8 @@
                 tile_layer_94eb8c984ec00f1c81f2cb5c573ee16e,
                 {
   &quot;position&quot;: &quot;bottomright&quot;,
-  &quot;width&quot;: 200,
-  &quot;height&quot;: 100,
+  &quot;width&quot;: (window.innerWidth &lt;= 640 ? 100 : 200),
+  &quot;height&quot;: (window.innerWidth &lt;= 640 ? 80 : 100),
   &quot;collapsedWidth&quot;: 25,
   &quot;collapsedHeight&quot;: 25,
   &quot;zoomLevelOffset&quot;: -5,
@@ -6181,7 +6302,7 @@
   &quot;zoomAnimation&quot;: false,
   &quot;toggleDisplay&quot;: true,
   &quot;autoToggleDisplay&quot;: false,
-  &quot;minimized&quot;: false,
+  &quot;minimized&quot;: (window.innerWidth &lt;= 640),
 }
             );
             map_b177c35e475bf34dd2d724ca3beeb5b0.addControl(mini_map_0b8c4af8151cdc44e503b38866716a64);
