@@ -29,6 +29,18 @@
         .vega-embed { width: 100%; max-width: 100%; box-sizing: border-box; }
         .vega-embed > canvas, .vega-embed > svg { max-width: 100%; }
         .table-section select { max-width: 100%; }
+
+        /* Compact, balanced data table (desktop: subtle tighten) */
+        .table-section div[style*="overflow"] { height: auto !important; max-height: 420px; -webkit-overflow-scrolling: touch; }
+        .table-section table { margin-top: 0; font-size: 14px; }
+        .table-section th, .table-section td { padding: 8px 10px; font-size: 14px; line-height: 1.35; vertical-align: top; overflow-wrap: break-word; }
+        .table-section td { min-width: 90px; max-width: 340px; }
+        .table-section th { font-size: 12px; white-space: nowrap; position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 #cfd8dc; }
+        .table-section table, .table-section th, .table-section td { border-color: #dde3e6; }
+        .table-section th:first-child, .table-section td:first-child { box-sizing: border-box; min-width: 40px; width: 40px; text-align: center; }
+        .table-section td:nth-child(2) { min-width: 130px; }
+        .table-section td:nth-last-child(-n+2) { min-width: 170px; }
+        .table-section td:nth-child(6), .table-section td:nth-child(7), .table-section td:nth-child(8), .table-section td:nth-child(9) { min-width: 140px; }
         .logo-container img { max-width: 100% !important; height: auto !important; max-height: 80px; object-fit: contain; }
         .logo-container > div { box-sizing: border-box; max-width: 100%; }
 
@@ -39,6 +51,19 @@
             .chart-section h3, .map-section h3, .table-section h2 { font-size: 1.15em; }
             .logo-container img { height: 56px; margin: 6px 8px; }
             .map-section div[style*="padding-bottom:60%"] { padding-bottom: 0 !important; height: 70vh !important; min-height: 420px; max-height: 640px; }
+            /* Compact data table on phones */
+            .table-section label { font-size: 13px; }
+            .table-section select { font-size: 13px; padding: 6px 8px !important; }
+            .table-section div[style*="margin-bottom: 15px"] { margin-bottom: 10px !important; }
+            .table-section div[style*="overflow"] { max-height: 60vh; }
+            .table-section table { font-size: 12px; }
+            .table-section th, .table-section td { padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+            .table-section th { font-size: 11px; }
+            .table-section td { min-width: 80px; max-width: 260px; }
+            .table-section th:first-child, .table-section td:first-child { box-sizing: border-box; min-width: 32px; width: 32px; padding-left: 4px; padding-right: 4px; }
+            .table-section td:nth-child(2) { min-width: 110px; }
+            .table-section td:nth-last-child(-n+2) { min-width: 150px; }
+            .table-section td:nth-child(6), .table-section td:nth-child(7), .table-section td:nth-child(8), .table-section td:nth-child(9) { min-width: 120px; }
         }
     </style>
     <!-- Altair and Vega embed scripts are needed for the charts -->
